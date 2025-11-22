@@ -1,0 +1,7 @@
+﻿.venv/
+models/
+data/raw/
+data/interim/
+repo-backup.bundle
+__pycache__/
+*.pyc

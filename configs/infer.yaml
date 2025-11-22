@@ -1,0 +1,13 @@
+model:
+  ae_path: models/autoencoder.pt
+  seq_path: models/sequence.pt
+data:
+  seq_len: 128
+  pred_len: 14
+features:
+  - methane
+  - aerosol_index
+  - temp_850
+  - temp_500
+  - cloud_optical_depth
+  - humidity
