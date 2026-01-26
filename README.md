@@ -38,21 +38,6 @@ A small research / demo repository for preprocessing, modeling, and running infe
 	- `src/streamlit_app.py` — Streamlit-based demo UI for interactive prediction and visualization.
 	- `src/models/` — modeling code (autoencoder, sequence models, scikit-learn baselines).
 
-**Data**
-
-- Example processed datasets are in `data/processed/`. If you need raw data, keep it out of the repository and add instructions here for how to regenerate processed files.
-- `models/scaler.joblib` contains a saved scaler used to transform features at inference.
-
-**Usage notes**
-
-- Configs: The project uses YAML configs found in `configs/`. Adjust paths and runtime options there before running inference.
-- If a script provides a `--help` flag you can run:
-
-	```powershell
-	python src/predict.py --help
-	```
-
-- To run the Streamlit UI locally, use the `streamlit run` command above; the app will open a local browser window.
 
 **Development**
 
@@ -68,7 +53,7 @@ A small research / demo repository for preprocessing, modeling, and running infe
 - If imports fail, ensure your Python path includes the project root or run scripts from the project root so `src/` modules resolve correctly.
 - If inference complains about missing artifacts, verify `models/scaler.joblib` and other model files are present and update `configs/infer.yaml` paths accordingly.
  
-**User Flow (Streamlit Demo)**
+**User Flow**
 
 - **Load processed dataset via sidebar:** pick a dataset from `data/processed/`.
 - **Choose a location:** select a geographic location from the dataset.
@@ -78,14 +63,6 @@ A small research / demo repository for preprocessing, modeling, and running infe
 - **Run anomaly prediction for the selected window:** trigger the model to score the time window for anomalies.
 - **Download the prediction CSV:** export predictions and scores for offline analysis.
 
-**Why This Project Fits SkyHack Perfectly**
-
-- **Space-tech & Earth observation alignment:** uses atmospheric datasets and geospatial views relevant to EO challenges.
-- **AI for atmospheric anomaly detection:** demonstrates modeling approaches for rare events.
-- **Real-time visualization:** Streamlit dashboard shows interactive, near-real-time exploration of signals and predictions.
-- **Polished, interactive UI:** the demo emphasizes clarity and reproducibility for judges and stakeholders.
-- **Clean architecture & documented datasets:** modular code (`src/`) and processed CSVs in `data/processed/` make inspection and replication straightforward.
-- **Local-first reproducibility:** runs entirely locally without external services by default.
 
 **Future Enhancements**
 
@@ -94,26 +71,4 @@ A small research / demo repository for preprocessing, modeling, and running infe
 - Anomaly classification tags (e.g., Dust storm / Cyclone / Fire event) for interpretable outputs.
 - Spatial heatmaps of anomaly clusters and cluster-tracking over time.
 
-
-**Uses of This Project**
-
-The Black Swan Atmospheric Anomaly Prediction System provides fast, ML-based detection of abnormal atmospheric behavior using satellite-like environmental signals. Key uses include:
-
-1. Early Anomaly Detection
-Identifies unusual methane spikes, aerosol surges, humidity bursts, temperature drops, and storm-like patterns.
-
-2. Earth Observation Data Interpretation
-Acts as a lightweight dashboard for interpreting atmospheric data from satellites, sensors, or reanalysis feeds.
-
-3. Disaster Preparedness
-Supports early alerts for storms, pollution events, heavy rainfall conditions, and potential climate-related risks.
-
-4. Environmental Monitoring
-Useful for industries and agencies tracking emissions, methane leaks, or rapid atmospheric changes.
-
-5. Research & Academic Use
-A clean, modular tool for students and researchers working on climate analytics, time-series forecasting, or anomaly detection.
-
-6. Space-Tech & Hackathon Prototyping
-Demonstrates real-time atmospheric intelligence suitable for space missions, innovation challenges, and Earth-observation prototypes.
 
